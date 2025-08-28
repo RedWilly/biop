@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Navigation from '@/components/Navigation';
-import AgentSubmissionForm from '@/components/AgentSubmissionForm';
+import AgentSubmissionPortal from '@/components/AgentSubmissionPortal';
 import { AgentSubmissionForm as FormData } from '@/lib/supabase';
 import { useAgents } from '@/hooks/useAgents';
 
@@ -28,25 +28,12 @@ export default function Home() {
     }
   };
 
-  /**
-   * Handles saving draft
-   */
-  const handleSaveDraft = async (data: FormData) => {
-    try {
-      await createAgent({ ...data, status: 'draft' });
-    } catch (error) {
-      console.error('Draft save error:', error);
-      throw error;
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation />
 
       <main className="py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Hero Section */}
           <div className="text-center mb-12">
             <h1 className="text-4xl font-bold text-gray-900 mb-4">
               Launch Your AI Agent on Bio.xyz
@@ -58,9 +45,8 @@ export default function Home() {
           </div>
 
           {/* Submission Form */}
-          <AgentSubmissionForm
+          <AgentSubmissionPortal
             onSubmit={handleSubmit}
-            onSaveDraft={handleSaveDraft}
             isLoading={isLoading}
           />
         </div>

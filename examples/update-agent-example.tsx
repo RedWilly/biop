@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import AgentSubmissionForm from '@/components/AgentSubmissionForm';
+import AgentSubmissionPortal from '@/components/AgentSubmissionPortal';
 import { AgentSubmissionForm as FormData, AgentSubmission } from '@/lib/supabase';
 import { useAgents } from '@/hooks/useAgents';
 
@@ -45,15 +45,6 @@ export default function EditAgentExample({ agentId }: { agentId: string }) {
     }
   };
 
-  const handleSaveDraft = async (data: FormData) => {
-    try {
-      await updateAgent(agentId, { ...data, status: 'draft' });
-    } catch (error) {
-      console.error('Draft save error:', error);
-      throw error;
-    }
-  };
-
   if (isLoadingAgent) {
     return (
       <div className="max-w-2xl mx-auto p-6">
@@ -83,9 +74,8 @@ export default function EditAgentExample({ agentId }: { agentId: string }) {
   }
 
   return (
-    <AgentSubmissionForm
+    <AgentSubmissionPortal
       onSubmit={handleSubmit}
-      onSaveDraft={handleSaveDraft}
       initialData={{
         agent_name: agent.agent_name,
         short_description: agent.short_description,

@@ -8,9 +8,6 @@ interface AgentsListProps {
   showDrafts?: boolean;
 }
 
-/**
- * Component to display a list of submitted AI agents
- */
 export default function AgentsList({ showDrafts = false }: AgentsListProps) {
   const [agents, setAgents] = useState<AgentSubmission[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -41,20 +38,6 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
   useEffect(() => {
     fetchAgents();
   }, [fetchAgents]);
-
-  /**
-   * Formats date for display
-   */
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-  };
-
 
 
   /**
@@ -112,8 +95,8 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
 
   return (
     <div className="max-w-6xl mx-auto p-6">
-      <div className="bg-white rounded-lg shadow-lg">
-        <div className="px-6 py-4 border-b border-gray-200">
+      <div className="bg-white rounded-xl shadow-lg">
+        <div className="px-8 py-6 border-b border-gray-200">
           <div className="flex justify-between items-center">
             <div>
               <h2 className="text-2xl font-bold text-gray-900">
@@ -147,11 +130,11 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 items-stretch">
             {agents.map((agent) => (
-              <div key={agent.id} className="group relative bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-lg transition-all duration-300 overflow-hidden">
+              <div key={agent.id} className="group relative h-full flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 hover:shadow-lg hover:-translate-y-[2px] transition-all duration-300 overflow-hidden">
                 {/* Card Header with Image Background */}
-                <div className="relative h-32 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 overflow-hidden">
+                <div className="relative h-40 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 overflow-hidden">
                   {agent.image_url ? (
                     <img
                       src={agent.image_url}
@@ -176,38 +159,17 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                     </span>
                   </div>
 
-                  {/* Agent Avatar */}
-                  <div className="absolute -bottom-6 left-4">
-                    {agent.image_url ? (
-                      <img
-                        src={agent.image_url}
-                        alt={`${agent.agent_name} logo`}
-                        className="w-12 h-12 rounded-lg border-2 border-white shadow-lg object-cover bg-white"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                          const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
-                          if (nextElement) {
-                            nextElement.style.display = 'flex';
-                          }
-                        }}
-                      />
-                    ) : null}
-                    <div className={`w-12 h-12 rounded-lg border-2 border-white shadow-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center ${agent.image_url ? 'hidden' : 'flex'}`}>
-                      <span className="text-white font-bold text-lg">
-                        {agent.agent_name.charAt(0).toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
+
                 </div>
 
                 {/* Card Content */}
-                <div className="pt-8 p-4">
+                <div className="flex-1 p-5 flex flex-col">
                   <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                     {agent.agent_name}
                   </h3>
 
                   <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-                    {truncateText(agent.short_description, 120)}
+                    {truncateText(agent.short_description, 150)}
                   </p>
 
                   {/* Links */}
@@ -255,11 +217,6 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                       )}
                     </div>
                   )}
-
-                  {/* Footer */}
-                  <div className="text-xs text-gray-500 border-t border-gray-100 pt-3">
-                    <span>Created: {formatDate(agent.created_at)}</span>
-                  </div>
                 </div>
               </div>
             ))}

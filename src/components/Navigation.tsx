@@ -3,9 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-/**
- * Navigation component for the Bio.xyz Launchpad Portal
- */
 export default function Navigation() {
   const pathname = usePathname();
 
@@ -18,7 +15,7 @@ export default function Navigation() {
     <nav className="bg-white shadow-sm border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Logo and Brand */}
+          {/* Logo == currently using B as the logo nam*/}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
               <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
@@ -31,7 +28,6 @@ export default function Navigation() {
             </Link>
           </div>
 
-          {/* Navigation Links */}
           <div className="flex space-x-8">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
