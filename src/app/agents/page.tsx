@@ -22,7 +22,7 @@ export default function AgentsPage() {
   }, [searchParams]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <Navigation />
       
       <main className="py-8">
@@ -61,10 +61,10 @@ export default function AgentsPage() {
 
           {/* Page Header */}
           <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900 mb-4">
+            <h1 className="text-3xl font-extrabold text-slate-100 font-mono tracking-wide mb-3">
               AI Agents Showcase
             </h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
               Discover innovative AI agents submitted by the Bio.xyz community. 
               Each agent represents cutting-edge work in scientific AI and decentralized innovation.
             </p>

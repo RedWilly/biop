@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --bio-primary: #2563eb;
-  --bio-secondary: #7c3aed;
-  --bio-accent: #06b6d4;
+  --background: #020617; /* slate-950 */
+  --foreground: #e2e8f0; /* slate-200 */
+  --bio-primary: #10b981; /* emerald-500 */
+  --bio-secondary: #0ea5e9; /* sky-500 */
+  --bio-accent: #22d3ee; /* cyan-400 */
 }
 
 @theme inline {
@@ -15,12 +15,7 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+
 
 body {
   background: var(--background);
@@ -34,16 +29,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #0f172a; /* slate-900 */
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #334155; /* slate-700 */
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #475569; /* slate-600 */
 }
 
 /* Focus styles for accessibility */

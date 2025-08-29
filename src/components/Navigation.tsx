@@ -12,23 +12,23 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-200">
+    <nav className="bg-slate-900/70 backdrop-blur border-b border-slate-800 sticky top-0 z-40">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo == currently using B as the logo nam*/}
+        <div className="flex justify-between items-center h-14">
+          {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 rounded-md bg-emerald-500/80 flex items-center justify-center">
                 <span className="text-white font-bold text-sm">B</span>
               </div>
               <div>
-                <span className="text-xl font-bold text-gray-900">Bio.xyz</span>
-                <span className="text-sm text-gray-500 ml-2">Launchpad Portal</span>
+                <span className="text-xl font-bold text-slate-100">Bio.xyz</span>
+                <span className="text-sm text-slate-400 ml-2">Launchpad Portal</span>
               </div>
             </Link>
           </div>
 
-          <div className="flex space-x-8">
+          <div className="flex space-x-2 sm:space-x-4">
             {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -37,8 +37,8 @@ export default function Navigation() {
                   href={item.href}
                   className={`flex items-center space-x-2 px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-blue-100 text-blue-700'
-                      : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                      ? 'bg-emerald-500/20 text-emerald-300'
+                      : 'text-slate-300 hover:text-slate-100 hover:bg-slate-800'
                   }`}
                 >
                   <span>{item.icon}</span>
@@ -48,13 +48,12 @@ export default function Navigation() {
             })}
           </div>
 
-          {/* External Links */}
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
             <a
               href="https://docs.bio.xyz/bio"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-gray-600 hover:text-gray-900 text-sm font-medium"
+              className="text-slate-300 hover:text-slate-100 text-sm font-medium"
             >
               Docs
             </a>
@@ -62,7 +61,7 @@ export default function Navigation() {
               href="https://bio.xyz"
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition-colors"
+              className="bg-emerald-600 text-white px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition-colors"
             >
               Visit Bio.xyz
             </a>

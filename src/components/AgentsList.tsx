@@ -51,15 +51,15 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
   if (isLoading) {
     return (
       <div className="max-w-6xl mx-auto p-6">
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="bg-slate-900/70 backdrop-blur rounded-2xl border border-slate-800 shadow-lg p-8">
           <div className="animate-pulse">
             <div className="h-8 bg-gray-200 rounded w-1/4 mb-6"></div>
             <div className="space-y-4">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="border rounded-lg p-4">
-                  <div className="h-6 bg-gray-200 rounded w-1/3 mb-2"></div>
-                  <div className="h-4 bg-gray-200 rounded w-2/3 mb-2"></div>
-                  <div className="h-4 bg-gray-200 rounded w-1/4"></div>
+                  <div className="h-6 bg-slate-800 rounded w-1/3 mb-2"></div>
+                  <div className="h-4 bg-slate-800 rounded w-2/3 mb-2"></div>
+                  <div className="h-4 bg-slate-800 rounded w-1/4"></div>
                 </div>
               ))}
             </div>
@@ -72,7 +72,7 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
   if (error) {
     return (
       <div className="max-w-6xl mx-auto p-6">
-        <div className="bg-white rounded-lg shadow-lg p-8">
+        <div className="bg-slate-900/70 backdrop-blur rounded-2xl border border-slate-800 shadow-lg p-8">
           <div className="text-center">
             <div className="text-red-600 mb-4">
               <svg className="mx-auto h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -95,20 +95,20 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
 
   return (
     <div className="max-w-6xl mx-auto p-6">
-      <div className="bg-white rounded-xl shadow-lg">
-        <div className="px-8 py-6 border-b border-gray-200">
+      <div className="bg-slate-900/70 backdrop-blur rounded-2xl border border-slate-800 shadow-lg">
+        <div className="px-8 py-6 border-b border-slate-800">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">
+              <h2 className="text-2xl font-bold text-slate-100">
                 {showDrafts ? 'All Submissions' : 'Submitted AI Agents'}
               </h2>
-              <p className="text-gray-600 mt-1">
+              <p className="text-slate-400 mt-1">
                 {agents.length} {agents.length === 1 ? 'agent' : 'agents'} found
               </p>
             </div>
             <button
               onClick={fetchAgents}
-              className="px-4 py-2 text-sm bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-4 py-2 text-sm bg-emerald-600 text-white rounded-md hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             >
               Refresh
             </button>
@@ -122,8 +122,8 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No Agents Found</h3>
-            <p className="text-gray-600">
+            <h3 className="text-lg font-medium text-slate-100 mb-2">No Agents Found</h3>
+            <p className="text-slate-400">
               {showDrafts
                 ? 'No agent submissions have been created yet.'
                 : 'No agents have been submitted yet. Be the first to submit your AI agent!'}
@@ -132,7 +132,7 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
         ) : (
           <div className="px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 items-stretch">
             {agents.map((agent) => (
-              <div key={agent.id} className="group relative h-full flex flex-col bg-white rounded-2xl shadow-sm border border-gray-200 hover:shadow-lg hover:-translate-y-[2px] transition-all duration-300 overflow-hidden">
+              <div key={agent.id} className="group relative h-full flex flex-col bg-slate-900/70 backdrop-blur rounded-2xl shadow-sm border border-slate-800 hover:shadow-lg hover:-translate-y-[2px] transition-all duration-300 overflow-hidden">
                 {/* Card Header with Image Background */}
                 <div className="relative h-40 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 overflow-hidden">
                   {agent.image_url ? (
@@ -164,11 +164,11 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
 
                 {/* Card Content */}
                 <div className="flex-1 p-5 flex flex-col">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  <h3 className="text-lg font-semibold text-slate-100 mb-2 group-hover:text-emerald-300 transition-colors">
                     {agent.agent_name}
                   </h3>
 
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-3">
+                  <p className="text-slate-400 text-sm mb-4 line-clamp-3">
                     {truncateText(agent.short_description, 150)}
                   </p>
 
@@ -179,7 +179,7 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                         href={agent.github_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-md hover:bg-gray-200 transition-colors"
+                        className="inline-flex items-center text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded-md hover:bg-slate-700 transition-colors"
                       >
                         <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clipRule="evenodd" />
@@ -192,7 +192,7 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                         href={agent.demo_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center text-xs px-2 py-1 bg-green-100 text-green-700 rounded-md hover:bg-green-200 transition-colors"
+                        className="inline-flex items-center text-xs px-2 py-1 bg-emerald-900/30 text-emerald-300 rounded-md hover:bg-emerald-800/30 transition-colors"
                       >
                         <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -206,12 +206,12 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                   {agent.metadata?.tags && agent.metadata.tags.length > 0 && (
                     <div className="flex flex-wrap gap-1 mb-3">
                       {agent.metadata.tags.slice(0, 3).map((tag: string, index: number) => (
-                        <span key={index} className="text-xs px-2 py-1 bg-blue-50 text-blue-600 rounded-full">
+                        <span key={index} className="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded-full">
                           {tag}
                         </span>
                       ))}
                       {agent.metadata.tags.length > 3 && (
-                        <span className="text-xs px-2 py-1 bg-gray-50 text-gray-500 rounded-full">
+                        <span className="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded-full">
                           +{agent.metadata.tags.length - 3} more
                         </span>
                       )}

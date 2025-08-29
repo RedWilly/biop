@@ -1,14 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { AgentSubmissionForm as FormData } from '@/lib/supabase';
 
 interface AgentSubmissionPortalProps {
   onSubmit: (data: FormData) => Promise<void>;
   initialData?: Partial<FormData>;
   isLoading?: boolean;
-  editMode?: boolean;
-  agentId?: string;
 }
 
 interface FormErrors {
@@ -28,9 +27,7 @@ type Step = 'welcome' | 'basic-info' | 'description' | 'links' | 'image' | 'revi
 export default function AgentSubmissionPortal({
   onSubmit,
   initialData,
-  isLoading = false,
-  editMode = false,
-  agentId
+  isLoading = false
 }: AgentSubmissionPortalProps) {
   const [currentStep, setCurrentStep] = useState<Step>('welcome');
   const [formData, setFormData] = useState<FormData>({
@@ -42,7 +39,6 @@ export default function AgentSubmissionPortal({
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isDirty, setIsDirty] = useState(false);
 
   /**
    * Step configuration with titles and descriptions
@@ -162,7 +158,6 @@ export default function AgentSubmissionPortal({
   const handleInputChange = (field: keyof FormData, value: string) => {
     const newFormData = { ...formData, [field]: value };
     setFormData(newFormData);
-    setIsDirty(true);
 
     if (field !== 'metadata' && errors[field as keyof FormErrors]) {
       setErrors(prev => ({ ...prev, [field]: undefined }));
@@ -212,28 +207,59 @@ export default function AgentSubmissionPortal({
 
   const config = stepConfig[currentStep];
 
+  /**
+   * Close the submission flow and navigate away
+   */
+  const router = useRouter();
+  const handleClose = () => {
+    router.push('/agents');
+  };
+
+  /**
+   * Keyboard shortcuts: Enter to Next==submit, Esc to back
+   */
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || (target as any)?.isContentEditable;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (currentStep === 'welcome') handleClose();
+        else if (currentStep !== 'success') prevStep();
+      } else if (e.key === 'Enter' && !isTyping) {
+        e.preventDefault();
+        if (currentStep === 'review') handleSubmit();
+        else if (currentStep !== 'success') nextStep();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [currentStep]);
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="w-full text-slate-100">
       {/* Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
-        <div 
-          className="h-full bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-500 ease-out"
+      <div className="w-full h-1 bg-slate-800">
+        <div
+          className="h-full bg-emerald-600 transition-all duration-500 ease-out"
           style={{ width: `${getProgress()}%` }}
         />
       </div>
 
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-8">
-
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">{config.title}</h1>
-            <h2 className="text-xl text-gray-600 mb-4">{config.subtitle}</h2>
-            <p className="text-gray-500 max-w-md mx-auto">{config.description}</p>
+      <div className="h-full flex items-center justify-center p-6">
+        <div className="w-full max-w-5xl relative">
+          <div className="text-center mb-6">
+            <h1 className="text-3xl md:text-4xl font-extrabold tracking-wide text-white font-mono mb-3">{config.title}</h1>
+            <h2 className="text-base md:text-lg text-slate-400 font-mono mb-2">{config.subtitle}</h2>
+            <p className="text-slate-500 max-w-2xl mx-auto">{config.description}</p>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+          <div className="bg-slate-900/70 backdrop-blur rounded-2xl border border-slate-800 p-12 md:p-16 mb-4 min-h-[380px]">
             {currentStep === 'welcome' && (
-              <div className="text-center">
+              <div className="text-center mt-20 md:mt-24">
                 <button
                   onClick={nextStep}
                   className="px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-700 transition-all duration-200 transform hover:scale-105"
@@ -246,7 +272,7 @@ export default function AgentSubmissionPortal({
             {currentStep === 'basic-info' && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-lg font-medium text-gray-700 mb-3">
+                  <label className="block text-lg font-medium text-slate-200 mb-3">
                     What's your agent's name? *
                   </label>
                   <input
@@ -272,7 +298,7 @@ export default function AgentSubmissionPortal({
             {currentStep === 'description' && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-lg font-medium text-gray-700 mb-3">
+                  <label className="block text-lg font-medium text-slate-200 mb-3">
                     Describe your agent *
                   </label>
                   <textarea
@@ -289,7 +315,7 @@ export default function AgentSubmissionPortal({
                     {errors.short_description ? (
                       <p className="text-red-600">{errors.short_description}</p>
                     ) : (
-                      <p className="text-gray-500 text-sm">
+                      <p className="text-slate-400 text-sm">
                         Help others understand what makes your agent special
                       </p>
                     )}
@@ -312,7 +338,7 @@ export default function AgentSubmissionPortal({
                 )}
 
                 <div>
-                  <label className="block text-lg font-medium text-gray-700 mb-3">
+                  <label className="block text-lg font-medium text-slate-200 mb-3">
                     GitHub Repository
                   </label>
                   <input
@@ -336,7 +362,7 @@ export default function AgentSubmissionPortal({
                 <div className="text-center text-gray-400 font-medium">OR</div>
 
                 <div>
-                  <label className="block text-lg font-medium text-gray-700 mb-3">
+                  <label className="block text-lg font-medium text-slate-200 mb-3">
                     Demo Link
                   </label>
                   <input
@@ -362,7 +388,7 @@ export default function AgentSubmissionPortal({
             {currentStep === 'image' && (
               <div className="space-y-6">
                 <div>
-                  <label className="block text-lg font-medium text-gray-700 mb-3">
+                  <label className="block text-lg font-medium text-slate-200 mb-3">
                     Agent Image (Optional)
                   </label>
                   <input
@@ -385,8 +411,8 @@ export default function AgentSubmissionPortal({
 
                 {formData.image_url && (
                   <div className="mt-4">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Preview</p>
-                    <div className="relative h-40 w-full rounded-xl overflow-hidden border border-gray-200 bg-gray-100">
+                    <p className="text-sm font-medium text-slate-300 mb-2">Preview</p>
+                    <div className="relative h-40 w-full rounded-xl overflow-hidden border border-slate-800 bg-slate-800/50">
                       <img
                         src={formData.image_url}
                         alt="Agent preview"
@@ -431,7 +457,7 @@ export default function AgentSubmissionPortal({
                     )}
 
                     <div className="absolute top-3 right-3">
-                      <span className="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-700">Preview</span>
+                      <span className="px-2 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300">Preview</span>
                     </div>
 
 
@@ -447,7 +473,7 @@ export default function AgentSubmissionPortal({
 
                     <div className="flex gap-3 mb-4">
                       {formData.github_link && (
-                        <span className="inline-flex items-center text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-md">
+                        <span className="inline-flex items-center text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded-md">
                           <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clipRule="evenodd" />
                           </svg>
@@ -497,7 +523,7 @@ export default function AgentSubmissionPortal({
                   </button>
                   <button
                     onClick={() => window.location.href = '/'}
-                    className="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+                    className="px-6 py-3 border border-slate-700 text-slate-200 rounded-lg hover:bg-slate-800 transition-colors"
                   >
                     Submit Another
                   </button>
@@ -507,35 +533,35 @@ export default function AgentSubmissionPortal({
           </div>
 
           {/* Navigation */}
-          <div className="flex justify-between">
-            {currentStep !== 'welcome' && currentStep !== 'success' && (
+          {currentStep !== 'welcome' && currentStep !== 'success' && (
+            <div className="bg-slate-900/70 backdrop-blur border border-slate-800 rounded-2xl px-6 py-4 flex items-center justify-between">
               <button
                 onClick={prevStep}
-                className="px-6 py-2 text-gray-600 hover:text-gray-800 transition-colors"
+                className="px-6 py-2 text-slate-400 hover:text-slate-200 transition-colors"
               >
                 ← Back
               </button>
-            )}
 
-            {currentStep !== 'welcome' && currentStep !== 'review' && currentStep !== 'success' && (
-              <button
-                onClick={nextStep}
-                className="ml-auto px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                {currentStep === 'image' ? 'Continue to review →' : 'Continue →'}
-              </button>
-            )}
+              {currentStep !== 'review' && (
+                <button
+                  onClick={nextStep}
+                  className="ml-auto px-6 py-2 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-colors shadow-sm"
+                >
+                  {currentStep === 'image' ? 'Continue to review →' : 'Continue →'}
+                </button>
+              )}
 
-            {currentStep === 'review' && (
-              <button
-                onClick={handleSubmit}
-                disabled={isLoading}
-                className="ml-auto px-8 py-3 bg-gradient-to-r from-green-500 to-blue-600 text-white rounded-lg font-semibold hover:from-green-600 hover:to-blue-700 transition-all duration-200 transform hover:scale-105 disabled:opacity-50"
-              >
-                {isLoading ? 'Submitting...' : 'Submit Agent'}
-              </button>
-            )}
-          </div>
+              {currentStep === 'review' && (
+                <button
+                  onClick={handleSubmit}
+                  disabled={isLoading}
+                  className="ml-auto px-8 py-3 bg-emerald-600 text-white rounded-full font-semibold hover:bg-emerald-700 transition-all duration-200 shadow-sm disabled:opacity-50"
+                >
+                  {isLoading ? 'Submitting...' : 'Submit Agent'}
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
