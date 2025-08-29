@@ -49,8 +49,9 @@ export async function PUT(
   try {
     const body: Partial<AgentSubmissionForm> & { status?: 'draft' | 'submitted' } = await request.json();
 
-    const updateData: any = {};
-    
+    type Updatable = Partial<Pick<AgentSubmissionForm, 'agent_name' | 'short_description' | 'image_url' | 'github_link' | 'demo_link' | 'metadata'>> & { status?: 'draft' | 'submitted' };
+    const updateData: Updatable = {};
+
     if (body.agent_name !== undefined) {
       updateData.agent_name = body.agent_name.trim();
     }

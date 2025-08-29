@@ -3,6 +3,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AgentSubmission } from '@/lib/supabase';
 import { useAgents } from '@/hooks/useAgents';
+import SafeImage from '@/components/primitives/SafeImage';
+import StatusBadge from '@/components/primitives/StatusBadge';
+import TagPill from '@/components/primitives/TagPill';
+
 
 interface AgentsListProps {
   showDrafts?: boolean;
@@ -41,7 +45,7 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
 
 
   /**
-   * Truncates text to specified length
+   * Truncates text
    */
   const truncateText = (text: string, maxLength: number) => {
     if (text.length <= maxLength) return text;
@@ -135,28 +139,14 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
               <div key={agent.id} className="group relative h-full flex flex-col bg-slate-900/70 backdrop-blur rounded-2xl shadow-sm border border-slate-800 hover:shadow-lg hover:-translate-y-[2px] transition-all duration-300 overflow-hidden">
                 {/* Card Header with Image Background */}
                 <div className="relative h-40 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 overflow-hidden">
-                  {agent.image_url ? (
-                    <img
-                      src={agent.image_url}
-                      alt={`${agent.agent_name} background`}
-                      className="w-full h-full object-cover opacity-80"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500" />
-                  )}
-
-                  {/* Status Badge */}
+                  <SafeImage
+                    src={agent.image_url}
+                    alt={`${agent.agent_name} background`}
+                    className="w-full h-full object-cover opacity-80"
+                    fallback={<div className="absolute inset-0 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500" />}
+                  />
                   <div className="absolute top-3 right-3">
-                    <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                      agent.status === 'submitted'
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-yellow-100 text-yellow-800'
-                    }`}>
-                      {agent.status}
-                    </span>
+                    <StatusBadge status={agent.status} />
                   </div>
 
 
@@ -172,7 +162,6 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                     {truncateText(agent.short_description, 150)}
                   </p>
 
-                  {/* Links */}
                   <div className="flex gap-3 mb-4">
                     {agent.github_link && (
                       <a
@@ -201,22 +190,6 @@ export default function AgentsList({ showDrafts = false }: AgentsListProps) {
                       </a>
                     )}
                   </div>
-
-                  {/* Metadata Tags */}
-                  {agent.metadata?.tags && agent.metadata.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-1 mb-3">
-                      {agent.metadata.tags.slice(0, 3).map((tag: string, index: number) => (
-                        <span key={index} className="text-xs px-2 py-1 bg-slate-800 text-slate-300 rounded-full">
-                          {tag}
-                        </span>
-                      ))}
-                      {agent.metadata.tags.length > 3 && (
-                        <span className="text-xs px-2 py-1 bg-slate-800 text-slate-400 rounded-full">
-                          +{agent.metadata.tags.length - 3} more
-                        </span>
-                      )}
-                    </div>
-                  )}
                 </div>
               </div>
             ))}
